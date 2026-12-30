@@ -47,7 +47,20 @@ php artisan test
 ```
 
 Latest test results:
-25 tests passed with 61 assertions.
+28 tests passed with 64 assertions.
+
+## Demo Accounts
+
+| Role | Email |
+| --- | --- |
+| Admin | admin@ionbit.test |
+| Manager | manager1@ionbit.test |
+| Employee | employee1@ionbit.test |
+
+Demo accounts are created using the database seeder.
+Default demo password: `password`
+
+These accounts are for local testing only.
 
 ## Developer
 
