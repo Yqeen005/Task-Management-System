@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>403 - غير مصرح بالدخول</title>
+    <title>403 - الوصول مرفوض</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -21,7 +21,7 @@
 </head>
 <body>
     <h1>403</h1>
-    <h2>غير مصرح بالدخول</h2>
+    <h2>الوصول مرفوض</h2>
     <p>ليس لديك صلاحية للوصول إلى هذه الصفحة.</p>
     <a href="{{ url('/dashboard') }}">
         العودة إلى لوحة التحكم
