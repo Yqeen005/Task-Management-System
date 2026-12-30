@@ -15,6 +15,23 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    @if(auth()->user()->role === 'admin')
+    <x-nav-link :href="url('/admin/dashboard')">
+        Admin Dashboard
+    </x-nav-link>
+@elseif(auth()->user()->role === 'manager')
+    <x-nav-link :href="url('/manager/dashboard')">
+        Manager Dashboard
+    </x-nav-link>
+@elseif(auth()->user()->role === 'employee')
+    <x-nav-link :href="url('/employee/dashboard')">
+        Employee Dashboard
+    </x-nav-link>
+@endif
+
+<x-nav-link :href="url('/tasks')">
+    Tasks
+</x-nav-link>
                 </div>
             </div>
 
@@ -70,6 +87,23 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+            @if(auth()->user()->role === 'admin')
+    <x-responsive-nav-link :href="url('/admin/dashboard')">
+        Admin Dashboard
+    </x-responsive-nav-link>
+@elseif(auth()->user()->role === 'manager')
+    <x-responsive-nav-link :href="url('/manager/dashboard')">
+        Manager Dashboard
+    </x-responsive-nav-link>
+@elseif(auth()->user()->role === 'employee')
+    <x-responsive-nav-link :href="url('/employee/dashboard')">
+        Employee Dashboard
+    </x-responsive-nav-link>
+@endif
+
+<x-responsive-nav-link :href="url('/tasks')">
+    Tasks
+</x-responsive-nav-link>
         </div>
 
         <!-- Responsive Settings Options -->

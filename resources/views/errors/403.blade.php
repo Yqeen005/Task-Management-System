@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>403 - Access Denied</title>
+    <title>403 - غير مصرح بالدخول</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -21,8 +21,10 @@
 </head>
 <body>
     <h1>403</h1>
-    <h2>Access Denied</h2>
-    <p>You do not have permission to access this page.</p>
-    <a href="{{ url('/dashboard') }}">Back to Dashboard</a>
+    <h2>غير مصرح بالدخول</h2>
+    <p>ليس لديك صلاحية للوصول إلى هذه الصفحة.</p>
+    <a href="{{ url('/dashboard') }}">
+        العودة إلى لوحة التحكم
+    </a>
 </body>
 </html>
