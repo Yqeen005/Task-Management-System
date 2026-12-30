@@ -9,12 +9,24 @@ Route::get('/', function () {
 
 Route::get('/dashboard', function () {
     return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware(['auth', 'active', 'verified'])->name('dashboard');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'active'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 require __DIR__.'/auth.php';
+
+Route::get('/admin/dashboard', function () {
+    return 'Admin Dashboard';
+})->middleware(['auth', 'active', 'role:admin']);
+
+Route::get('/manager/dashboard', function () {
+    return 'Manager Dashboard';
+})->middleware(['auth', 'active', 'role:manager']);
+
+Route::get('/employee/dashboard', function () {
+    return 'Employee Dashboard';
+})->middleware(['auth', 'active', 'role:employee']);
