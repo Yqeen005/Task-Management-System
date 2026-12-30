@@ -46,4 +46,27 @@ class Task extends Model
     {
         return $this->hasMany(TaskActivity::class);
     }
+public function scopeVisibleTo($query, User $user)
+{
+    if (!$user->is_active) {
+        return $query->whereRaw('1 = 0');
+    }
+
+    if ($user->role === 'admin') {
+        return $query;
+    }
+
+    if ($user->role === 'manager' && $user->department_id !== null) {
+        return $query->where('department_id', $user->department_id);
+    }
+
+    if ($user->role === 'employee') {
+        return $query->where(function ($q) use ($user) {
+            $q->where('assigned_to', $user->id)
+              ->orWhere('created_by', $user->id);
+        });
+    }
+
+    return $query->whereRaw('1 = 0');
 }
+    }
