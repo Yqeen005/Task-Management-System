@@ -30,3 +30,7 @@ Route::get('/manager/dashboard', function () {
 Route::get('/employee/dashboard', function () {
     return 'Employee Dashboard';
 })->middleware(['auth', 'active', 'role:employee']);
+Route::middleware(['auth', 'active'])->group(function () {
+    Route::get('/tasks', [\App\Http\Controllers\TaskController::class, 'index']);
+    Route::get('/tasks/{task}', [\App\Http\Controllers\TaskController::class, 'show']);
+});
