@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+#[\Illuminate\Database\Eloquent\Attributes\ObservedBy([\App\Observers\TaskObserver::class])]
 class Task extends Model
 {
     use HasFactory, SoftDeletes;
@@ -21,6 +22,21 @@ class Task extends Model
         'due_date',
         'completed_at',
     ];
+
+    protected function casts(): array
+    {
+        return ['due_date' => 'date', 'completed_at' => 'datetime'];
+    }
+
+    public function scopeOverdue($query)
+    {
+        return $query->whereDate('due_date', '<', today())->whereNotIn('status', ['completed', 'cancelled']);
+    }
+
+    public function isOverdue(): bool
+    {
+        return $this->due_date && $this->due_date->lt(today()) && !in_array($this->status, ['completed', 'cancelled']);
+    }
 
     public function department()
     {

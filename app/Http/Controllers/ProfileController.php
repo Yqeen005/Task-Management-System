@@ -48,6 +48,11 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        if ($user->role === 'admin' || $user->hasWorkHistory()) {
+            return back()->with('error', 'لا يمكن حذف الحساب الإداري أو حساب مرتبط بسجل العمل.');
+        }
+        $user->notifications()->delete();
+
         Auth::logout();
 
         $user->delete();

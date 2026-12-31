@@ -47,6 +47,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
     }
 public function company()
@@ -57,6 +58,19 @@ public function company()
     public function department()
     {
         return $this->belongsTo(Department::class);
+    }
+
+    public function createdTasks()
+    {
+        return $this->hasMany(Task::class, 'created_by');
+    }
+
+    public function hasWorkHistory(): bool
+    {
+        return $this->createdTasks()->withTrashed()->exists()
+            || $this->assignedTasks()->withTrashed()->exists()
+            || $this->taskComments()->exists()
+            || $this->taskActivities()->exists();
     }
 
     public function assignedTasks()

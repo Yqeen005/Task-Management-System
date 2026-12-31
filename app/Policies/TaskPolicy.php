@@ -56,11 +56,9 @@ class TaskPolicy
             return false;
         }
 
-        return $user->role === 'admin' ||
-            ($user->role === 'manager' &&
-            $this->view($user, $task) &&
-            $assignee->role === 'employee' &&
-            $assignee->department_id == $user->department_id);
+        return $this->update($user, $task) && $assignee->is_active
+            && $assignee->role === 'employee'
+            && $assignee->department_id == $task->department_id;
     }
 
     public function updateStatus(User $user, Task $task): bool
@@ -74,5 +72,20 @@ class TaskPolicy
     public function comment(User $user, Task $task): bool
     {
         return $this->view($user, $task);
+    }
+
+    public function viewTrash(User $user): bool
+    {
+        return $this->create($user);
+    }
+
+    public function restore(User $user, Task $task): bool
+    {
+        return $task->trashed() && $this->delete($user, $task);
+    }
+
+    public function forceDelete(User $user, Task $task): bool
+    {
+        return $this->restore($user, $task);
     }
 }

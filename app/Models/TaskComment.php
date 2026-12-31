@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
+#[\Illuminate\Database\Eloquent\Attributes\ObservedBy([\App\Observers\TaskCommentObserver::class])]
 class TaskComment extends Model
 {
     use HasFactory;
