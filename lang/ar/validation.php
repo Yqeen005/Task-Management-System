@@ -1,0 +1,2 @@
+<?php
+return ['required'=>'حقل :attribute مطلوب.','email'=>'أدخل بريداً إلكترونياً صحيحاً.','string'=>'حقل :attribute يجب أن يكون نصاً.','unique'=>'القيمة مستخدمة بالفعل.','confirmed'=>'التأكيد غير مطابق.','current_password'=>'كلمة المرور الحالية غير صحيحة.','lowercase'=>'استخدم الأحرف الصغيرة.','max'=>['string'=>'الحد الأقصى :max حرفاً.','numeric'=>'الحد الأقصى :max.'],'min'=>['string'=>'الحد الأدنى :min أحرف.','numeric'=>'الحد الأدنى :min.'],'attributes'=>['name'=>'الاسم','email'=>'البريد الإلكتروني','password'=>'كلمة المرور','current_password'=>'كلمة المرور الحالية']];
